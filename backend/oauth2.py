@@ -1,0 +1,35 @@
+from datetime import datetime
+from uuid import UUID
+from fastapi import Depends, HTTPException, status
+from fastapi.security import OAuth2PasswordBearer
+from sqlalchemy.orm import Session
+import jwtToken as jwtToken
+from jwtToken import TokenOP
+import database as database
+import models as models
+import schemas as schemas
+
+
+oauth2_scheme = OAuth2PasswordBearer(
+    tokenUrl="/auth/login"
+)
+
+
+def get_current_user(data:str = Depends(oauth2_scheme), db:Session = Depends(database.get_database)) ->models.Profile:
+    exc = HTTPException(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        detail="You are not authorized!",
+        headers={"WWW-Authenticate": "Bearer"},
+    )
+
+    current_user_id = TokenOP.verify_token(
+        data,
+        exc
+    )
+
+    user_in_db = db.query(models.Profile).filter(models.Profile.id == current_user_id).first()
+
+    if not user_in_db:
+        raise exc
+    else:
+        return user_in_db
