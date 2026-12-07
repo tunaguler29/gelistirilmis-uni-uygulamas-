@@ -1,4 +1,5 @@
 from fastapi import FastAPI, HTTPException, status, Depends, APIRouter
+from starlette import status
 from typing import List, Optional
 import models as models
 import schemas as schemas
@@ -24,5 +25,4 @@ async def get_your_profile(db:Session = Depends(database.get_database), current_
         raise HTTPException(detail="User not found!", status_code=status.HTTP_404_NOT_FOUND)
 
     return target_profile
-
 
