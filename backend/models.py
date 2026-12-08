@@ -37,12 +37,12 @@ class Menu_Review(Base):
     id = Column(UUID(as_uuid=True), primary_key=True, nullable=False, default=uuid.uuid4)
     menu_id = Column(
         UUID(as_uuid=True),
-        ForeignKey("Cafetaria_Menu.id"),
+        ForeignKey("cafetaria_menu.id"),
         nullable=False
     )
     user_id =  Column(
         UUID(as_uuid=True),
-        ForeignKey("Profiles.id"),
+        ForeignKey("profiles.id"),
         nullable=False
     )
     point = Column(Integer, nullable=True)
