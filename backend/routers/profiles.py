@@ -26,3 +26,17 @@ async def get_your_profile(db:Session = Depends(database.get_database), current_
 
     return target_profile
 
+
+@router.delete('/delete-me', status_code=status.HTTP_200_OK, response_model=str)
+async def delete_your_profile(db:Session = Depends(database.get_database), current_user:models.Profile = Depends(oauth2.get_current_user)) -> str:
+    target_profile = db.query(models.Profile).filter(models.Profile.id == current_user.id).first()
+
+    if not target_profile:
+        raise HTTPException(detail="User not found!", status_code=status.HTTP_404_NOT_FOUND)
+
+    db.delete(target_profile)
+    db.commit()
+    
+
+    return "Silindi"
+
