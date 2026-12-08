@@ -23,6 +23,13 @@ class ProfilesUpdate(BaseModel):
     department:Optional[str] = None
     semester:Optional[int] = None
 
+
+class ProfileDisplay(BaseModel):
+    name_surname:str
+    email:str
+    department:str
+    semester:int
+
 class Cafetaria_Menu_Create(BaseModel):
     date:datetime
     meal_time:int
