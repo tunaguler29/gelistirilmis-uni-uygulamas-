@@ -16,7 +16,7 @@ export async function apiFetch(path, options = {}) {
   }
 
   // Endpoint response fetched (headers and bodies), null safeguard added
-  const response = await fetch(`${BASE_URL}${path}`, { ...options.headers });
+  const response = await fetch(`${BASE_URL}${path}`, { ...options, headers });
   const data = await response.json().catch(() => null);
 
   // 2-layered HTTP error code handled (if FastAPI fail to send it check itself)
