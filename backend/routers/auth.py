@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 import uuid
 from uuid import UUID
 import oauth2 as oauth2
+from hashing import Hash
 
 
 
@@ -27,11 +28,13 @@ async def register_user(profile_info:profile.ProfileCreate, db:Session = Depends
     if db.query(models.Profile).filter(models.Profile.email == new_email).first():
         raise HTTPException(detail="E-mail already registered!", status_code=status.HTTP_409_CONFLICT)
 
+    hashed_password:str = Hash.bcrypt(new_profile_data['password'])
+
 
     new_profile:models.Profile = models.Profile(
         name_surname = new_profile_data['name_surname'],
         email = new_email,
-        password = new_profile_data['password'],
+        password = hashed_password,
         department = new_profile_data['department'],
         semester = new_profile_data['semester']
     )
@@ -40,3 +43,8 @@ async def register_user(profile_info:profile.ProfileCreate, db:Session = Depends
     db.refresh(new_profile)
 
     return "Kullanıcı eklendi"
+
+
+
+
+#login endpointi buraya eklenecek login olan kullanıcının girdiği password hash classının encrypt methoduyla doğrulanacak
